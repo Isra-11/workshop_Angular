@@ -61,7 +61,11 @@ export class ConferenceList {
   searchConference(title: string): boolean {
     return title.toLowerCase().includes(this.searchTerm.toLowerCase());
   }
-
+  inscrire(conf: Conference): void {
+    if (conf.nbParticipants < conf.maxParticipants) {
+      conf.nbParticipants++;
+    }
+  }
   
  //msg1="isra";
 }

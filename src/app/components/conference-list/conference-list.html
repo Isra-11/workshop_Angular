@@ -29,7 +29,10 @@
                     <p class="details">Participants : {{conf.nbParticipants}}/{{conf.maxParticipants}}</p>
 
                     @let placesRestantes = conf.maxParticipants - conf.nbParticipants;
-                    <button class="btn" [ngClass]="{'btn-available': placesRestantes > 10, 'btn-low': placesRestantes < 10 && placesRestantes > 0, 'btn-full': placesRestantes === 0 }"> S'inscrire</button>
+                    <button class="btn" [ngClass]="{'btn-available': placesRestantes > 10, 'btn-low': placesRestantes < 10 && placesRestantes > 0, 'btn-full': placesRestantes === 0 }"   [disabled]="placesRestantes === 0"
+                    (click)="inscrire(conf)"> 
+                         {{ placesRestantes === 0 ? 'Complet' : "S'inscrire" }}
+                    </button>
                     </article>
                }
             }
