@@ -1,13 +1,17 @@
 import { Component } from '@angular/core';
 import { Conference } from '../models/conference';
 import { DatePipe, UpperCasePipe, NgClass } from '@angular/common';
+import { ConferenceDetail } from '../conference-detail/conference-detail';
+import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-conference-list',
-  imports: [DatePipe, UpperCasePipe, NgClass],
+  imports: [DatePipe, UpperCasePipe, NgClass, ConferenceDetail,FormsModule],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })
 export class ConferenceList {
+
+  searchTerm: string = '';
   conferences: Conference[] = [
 
   {
@@ -53,4 +57,11 @@ export class ConferenceList {
  ];
 
  today = new Date();
+
+  searchConference(title: string): boolean {
+    return title.toLowerCase().includes(this.searchTerm.toLowerCase());
+  }
+
+  
+ //msg1="isra";
 }

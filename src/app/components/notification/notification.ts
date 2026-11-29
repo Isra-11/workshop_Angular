@@ -9,7 +9,7 @@ import { Component } from '@angular/core';
 export class Notification {
   notifications: string[] = [
     'Nouvelle conférence disponible',
-    'Votre inscription a été confirmée'
+    'Sami vous a envoyé un message'
   ];
 
   afficher = false;
