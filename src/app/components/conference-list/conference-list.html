@@ -18,7 +18,7 @@
             <div class="grid">
             @for(conf of conferences; track conf.id) {<!--ici on track par tous lobjet ou par un attribut(conf.id)-->
                 @if(conf.date>today && searchConference(conf.title)) {
-                    <article class="conf-card" >
+                    <article class="conf-card" (click)="recuperer(conf)" >
                     <!-- Pipe uppercase : affichage en majuscules sans modifier la donnée -->
                     <h3>{{conf.title | uppercase}}</h3>
                     <!-- Pipe date : formatage de la date -->
@@ -43,7 +43,11 @@
     </div>
 
 </section>
-<!--<app-conference-list>
-    [msgPere]="msg1"
-</app-conference-list>
--->
+
+    <app-conference-detail [receivedConf]="selectedConf">
+        <!--[msgPere]="msg1"-->
+        
+    </app-conference-detail>
+
+
+

@@ -1,5 +1,14 @@
 <nav class="navbar">
     @for(item of links; track item.name){
         <a>{{item.name}}</a>
+        @if(item.name=="Conférences"){
+            <span>{{length}}</span>
+        }
+        
     }
+
+    <a routerLink="confList">Conférences</a>
+    <a routerLink="profile">Profil</a>
+    <a routerLink="friendsList">Amis</a>
+    <a routerLink="notification">Notifications</a>
 </nav>
